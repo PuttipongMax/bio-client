@@ -1,0 +1,176 @@
+/* src/style.css */
+
+/* --- Dark Theme Variables --- */
+:root {
+  --bg-body: #1a1a1a;       
+  --bg-card: #242424;       
+  --text-main: #ffffff;     
+  --text-muted: #a1a1a1;    
+  --accent-color: #646cff;  
+  --accent-hover: #535bf2;  
+  --input-bg: #3b3b3b;      
+  --border-color: #484848;
+  --terminal-bg: #000000;   
+  --terminal-text: #4ade80; 
+}
+
+/* [แก้ไขจุดที่ 1] ปิด Scrollbar แนวนอนของทั้งหน้าเว็บ */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* คำสั่งสำคัญ: ซ่อนส่วนที่ล้นออกด้านข้าง */
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+}
+
+/* --- Layout --- */
+aside {
+  background-color: #111 !important; 
+  border-right: 1px solid #333;
+}
+
+/* --- Components --- */
+
+.card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+input[type="text"], 
+select, 
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: white;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  box-sizing: border-box; /* ให้ Padding ไม่ดันความกว้างเพิ่ม */
+}
+
+input[type="text"]:focus, 
+select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(100, 108, 255, 0.2);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  background-color: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+/* Preset Buttons */
+.preset-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.preset-btn {
+  background-color: #2a2a2a; 
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+
+.preset-btn:hover {
+  background-color: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+/* --- Result Area Styles --- */
+
+.dna-sequence-box {
+  background-color: var(--terminal-bg);
+  color: var(--terminal-text);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 15px;
+  width: 100%;
+  height: 250px;
+  
+  /* [แก้ไขจุดที่ 2] บังคับตัดคำยาวๆ (DNA) ไม่ให้ดันกล่องออกไป */
+  resize: vertical;      /* ให้ดึงยืดได้แค่แนวตั้ง */
+  word-break: break-all; /* ตัดคำทุกตัวอักษรเมื่อสุดบรรทัด */
+  white-space: pre-wrap; /* รักษารูปแบบบรรทัดเดิมแต่ให้ wrap ได้ */
+  overflow-wrap: break-word;
+}
+
+/* Scrollbar สวยๆ (Dark Mode) */
+.dna-sequence-box::-webkit-scrollbar {
+  width: 10px;
+}
+.dna-sequence-box::-webkit-scrollbar-track {
+  background: #111; 
+}
+.dna-sequence-box::-webkit-scrollbar-thumb {
+  background: #444; 
+  border-radius: 5px;
+}
+.dna-sequence-box::-webkit-scrollbar-thumb:hover {
+  background: #666; 
+}
+
+/* Animation Utilities */
+.animate-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loader {
+  border: 2px solid #333; 
+  border-radius: 50%; 
+  border-top: 2px solid #646cff;
+  width: 16px; 
+  height: 16px; 
+  animation: spin 1s linear infinite; 
+  display: inline-block;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
